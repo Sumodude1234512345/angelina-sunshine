@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ангелина — Солнышко ☀️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFB800;
+    --sun-light: #FFD966;
+    --sun-glow: #FFF1B8;
+    --amber: #E07B00;
+    --cream: #FFFBF0;
+    --deep: #3D2B00;
+    --mid: #7A5200;
+    --soft: #C4860A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50vw; left: 50%;
+    transform: translateX(-50%);
+    width: 200vw; height: 200vw;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255,184,0,0.07) 3deg,
+      transparent 6deg, rgba(255,184,0,0.05) 9deg,
+      transparent 12deg, rgba(255,217,102,0.07) 15deg,
+      transparent 18deg, rgba(255,184,0,0.04) 21deg,
+      transparent 24deg, rgba(255,140,90,0.06) 27deg,
+      transparent 30deg
+    );
+    animation: rotateSun 60s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes rotateSun {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to   { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .header { text-align: center; margin-bottom: 52px; }
+
+  .sun-icon {
+    display: inline-block;
+    font-size: 72px;
+    animation: pulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(255,184,0,0.8));
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(255,184,0,0.8)); }
+    50%       { transform: scale(1.08); filter: drop-shadow(0 0 40px rgba(255,184,0,1)); }
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 0px var(--sun-glow), 0 0 40px rgba(255,184,0,0.3);
+  }
+
+  .subtitle {
+    font-size: 18px; color: var(--soft);
+    margin-top: 10px; font-style: italic;
+    font-weight: 300; letter-spacing: 1px;
+  }
+
+  .categories {
+    display: flex; flex-wrap: wrap;
+    gap: 10px; margin-bottom: 28px;
+    justify-content: center;
+  }
+
+  .cat-btn {
+    padding: 11px 22px;
+    border: 2px solid var(--sun-light);
+    border-radius: 50px;
+    background: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--mid);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative; overflow: hidden;
+  }
+
+  .cat-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--sun); opacity: 0;
+    transition: opacity 0.22s; border-radius: 50px;
+  }
+
+  .cat-btn:hover::before, .cat-btn.active::before { opacity: 1; }
+  .cat-btn span { position: relative; z-index: 1; }
+  .cat-btn:hover span, .cat-btn.active span { color: var(--deep); font-weight: 500; }
+  .cat-btn.active { border-color: var(--sun); box-shadow: 0 4px 16px rgba(255,184,0,0.3); }
+
+  .generate-btn {
+    display: block; width: 100%; padding: 20px;
+    background: var(--sun); border: none;
+    border-radius: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--deep); cursor: pointer;
+    margin-bottom: 36px;
+    transition: all 0.25s;
+    box-shadow: 0 6px 28px rgba(255,184,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(255,184,0,0.55); }
+  .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .result-card {
+    background: white; border-radius: 20px;
+    border: 1.5px solid var(--sun-light);
+    padding: 36px 40px;
+    box-shadow: 0 8px 40px rgba(255,184,0,0.12), 0 2px 8px rgba(0,0,0,0.04);
+    min-height: 180px; position: relative;
+    display: none; animation: fadeIn 0.5s ease;
+  }
+
+  .result-card.visible { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px; color: var(--sun-light);
+    position: absolute; top: -20px; left: 20px;
+    line-height: 1; pointer-events: none;
+  }
+
+  .result-type {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--soft);
+    margin-bottom: 20px;
+  }
+
+  .result-text {
+    font-size: 20px; line-height: 1.8;
+    color: var(--deep); font-weight: 300;
+    white-space: pre-wrap; position: relative; z-index: 1;
+  }
+
+  .loading-dots {
+    display: flex; gap: 8px;
+    justify-content: center; align-items: center;
+    padding: 40px;
+  }
+
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--sun);
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-14px); }
+  }
+
+  .history-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--amber);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sun-glow);
+  }
+
+  .history-item {
+    background: white;
+    border-left: 3px solid var(--sun);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px; margin-bottom: 14px;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .history-item:hover { box-shadow: 0 4px 20px rgba(255,184,0,0.18); transform: translateX(4px); }
+  .history-item-type { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--soft); margin-bottom: 6px; }
+  .history-item-preview { font-size: 15px; color: var(--mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .error-msg {
+    background: #fff5f5; border: 1.5px solid #ffcdd2;
+    border-radius: 12px; padding: 16px 20px;
+    color: #c62828; font-size: 15px;
+    margin-bottom: 24px; display: none;
+  }
+  .error-msg.visible { display: block; }
+
+  .footer { text-align: center; margin-top: 60px; font-size: 13px; color: var(--soft); font-style: italic; opacity: 0.7; }
+
+  .sparkle {
+    position: fixed; pointer-events: none;
+    animation: floatUp 4s ease-out forwards;
+    z-index: 100;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.5) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="sun-icon">☀️</div>
+    <h1 class="title">Ангелина — Солнышко</h1>
+    <p class="subtitle">Генератор тепла, света и улыбок</p>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" data-type="поговорка"><span>📜 Поговорка</span></button>
+    <button class="cat-btn" data-type="факт"><span>💡 Забавный факт</span></button>
+    <button class="cat-btn" data-type="история"><span>📖 История</span></button>
+    <button class="cat-btn" data-type="рассказ"><span>✍️ Рассказ</span></button>
+    <button class="cat-btn" data-type="стихотворение"><span>🌸 Стихотворение</span></button>
+    <button class="cat-btn" data-type="сюрприз"><span>✨ Сюрприз!</span></button>
+  </div>
+
+  <button class="generate-btn" id="generateBtn" onclick="generate()">☀️ Создать магию!</button>
+
+  <div class="error-msg" id="errorMsg"></div>
+  <div class="result-card" id="resultCard"></div>
+
+  <div id="historySection" style="display:none">
+    <div class="history-title">✨ Ваши солнечные сокровища</div>
+    <div id="historyList"></div>
+  </div>
+
+  <div class="footer">Сделано с любовью и солнечным светом ☀️</div>
+</div>
+
+<script>
+  const API_KEY = "AQVNwU5Gat52QsB9p4ALBZh3D91oMHlxlfF74Scu";
+  const FOLDER_ID = "b1g74veb8ve6em51i65g";
+
+  let selectedType = 'поговорка';
+  let history = [];
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn.dataset.type;
+    });
+  });
+
+  const SYSTEM = `Ты — добрый, творческий и поэтичный помощник. Ты создаёшь тёплый, радостный контент об Ангелине Морковкиной — настоящем Солнышке.
+
+Важные факты об Ангелине (используй их естественно, не перечисляй все сразу, не упоминай каждый раз):
+- Фамилия: Морковкина
+- Глаза карие — тёплые, как осенний мёд или тёмный янтарь
+- Волосы тёмные (не светлые, не рыжие, не золотые) — например, тёмно-каштановые или просто тёмные
+- НИКОГДА не упоминай голубые, серые, зелёные глаза и светлые, рыжие, золотые или рыжеватые волосы
+- Друзья: Иван Иваныч, Рустам Усманыч (очень гордится успехами и результатами Ангелины), Дюсолеев, и немой Щюсолеев
+- Упоминай друзей иногда, по ситуации — не всех сразу
+
+Пиши только на русском языке. Произведения должны быть искренними, красивыми, тёплыми.`;
+
+  const prompts = {
+    'поговорка': 'Придумай одну оригинальную красивую поговорку или пословицу о том, что Ангелина Морковкина — настоящее Солнышко. Коротко, 1-2 предложения, в народном стиле. Иногда можно упомянуть кого-то из её друзей. Только текст поговорки.',
+    'факт': 'Придумай один забавный псевдо-научный факт об Ангелине Морковкиной — настоящем Солнышке. Как будто настоящий научный факт, но весёлый и добрый. Можно упомянуть кого-то из её друзей или её карие глаза. 2-4 предложения. Только текст.',
+    'история': 'Напиши короткую волшебную историю (5-8 предложений) об Ангелине Морковкиной — настоящем Солнышке. Тёплая, поэтичная, сказочная. Можно упомянуть кого-то из её друзей. Только текст.',
+    'рассказ': 'Напиши небольшой рассказ (10-15 предложений) об Ангелине Морковкиной — настоящем Солнышке, которое освещает всё вокруг. Упомяни кого-нибудь из её друзей (Иван Иваныч, Рустам Усманыч, Дюсолеев или немой Щюсолеев). Красивый, литературный. Только текст.',
+    'стихотворение': 'Напиши красивое стихотворение (4-6 строф) об Ангелине Морковкиной — настоящем Солнышке. С рифмой и ритмом, тёплое и нежное. Можно упомянуть её карие глаза или тёмные волосы, или кого-то из друзей. Только текст.',
+    'сюрприз': 'Выбери случайный жанр (поговорка, псевдо-научный факт, сказочная история или стихотворение) и создай произведение об Ангелине Морковкиной — настоящем Солнышке. Будь неожиданным и креативным! Только текст.'
+  };
+
+  const typeLabels = {
+    'поговорка': '📜 ПОГОВОРКА',
+    'факт': '💡 ЗАБАВНЫЙ ФАКТ',
+    'история': '📖 ИСТОРИЯ',
+    'рассказ': '✍️ РАССКАЗ',
+    'стихотворение': '🌸 СТИХОТВОРЕНИЕ',
+    'сюрприз': '✨ СЮРПРИЗ'
+  };
+
+  async function generate() {
+    const errorMsg = document.getElementById('errorMsg');
+    const resultCard = document.getElementById('resultCard');
+    const generateBtn = document.getElementById('generateBtn');
+
+    errorMsg.classList.remove('visible');
+    generateBtn.disabled = true;
+    generateBtn.textContent = '⏳ Солнышко думает...';
+    resultCard.innerHTML = '<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+    resultCard.classList.add('visible');
+
+    try {
+      const response = await fetch('https://llm.api.cloud.yandex.net/foundationModels/v1/completion', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Api-Key ${API_KEY}`
+        },
+        body: JSON.stringify({
+          modelUri: `gpt://${FOLDER_ID}/yandexgpt/latest`,
+          completionOptions: { stream: false, temperature: 0.8, maxTokens: 1000 },
+          messages: [
+            { role: 'system', text: `Ты — добрый, творческий и поэтичный помощник. Ты создаёшь тёплый, радостный контент на русском языке об Ангелине Морковкиной — настоящем Солнышке.
+
+Важные факты об Ангелине (используй их естественно, не перечисляй все сразу, упоминай лишь когда уместно):
+- Фамилия: Морковкина
+- Глаза карие — никогда не упоминай голубые, зелёные или серые глаза
+- Волосы тёмные (не светлые, не рыжие, не русые) — никогда не описывай её светловолосой или рыжей
+- Друзья: Иван Иваныч, Рустам Усманыч (который очень гордится её успехами и результатами), Дюсолеев, и немой Щюсолеев
+- Друзья могут появляться в историях и рассказах как второстепенные персонажи
+
+Строгие запреты:
+- НИКОГДА не давай Ангелине голубые, зелёные, серые или светлые глаза
+- НИКОГДА не делай её светловолосой, рыжей или русоволосой
+- Не упоминай внешность в каждом тексте — только когда это органично вписывается` },
+            { role: 'user', text: prompts[selectedType] }
+          ]
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || `Ошибка ${response.status}`);
+      }
+
+      const data = await response.json();
+      const text = data.result.alternatives[0].message.text;
+
+      resultCard.innerHTML = `
+        <div class="result-type">${typeLabels[selectedType]}</div>
+        <div class="result-text">${text}</div>
+      `;
+      addToHistory(selectedType, text);
+      spawnSparkles();
+
+    } catch (err) {
+      resultCard.classList.remove('visible');
+      errorMsg.textContent = 'Ошибка: ' + err.message;
+      errorMsg.classList.add('visible');
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = '☀️ Создать магию!';
+    }
+  }
+
+  function addToHistory(type, text) {
+    history.unshift({ type, text });
+    if (history.length > 10) history.pop();
+    const section = document.getElementById('historySection');
+    const list = document.getElementById('historyList');
+    section.style.display = 'block';
+    list.innerHTML = '';
+    history.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      div.innerHTML = `
+        <div class="history-item-type">${typeLabels[item.type]}</div>
+        <div class="history-item-preview">${item.text.slice(0, 90)}...</div>
+      `;
+      div.addEventListener('click', () => {
+        document.getElementById('resultCard').innerHTML = `
+          <div class="result-type">${typeLabels[item.type]}</div>
+          <div class="result-text">${item.text}</div>
+        `;
+        document.getElementById('resultCard').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      list.appendChild(div);
+    });
+  }
+
+  function spawnSparkles() {
+    const emojis = ['☀️','✨','🌟','💛','🌸','⭐','💫'];
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.bottom = '10vh';
+        el.style.fontSize = (14 + Math.random() * 20) + 'px';
+        el.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }, i * 150);
+    }
+  }
+</script>
+</body>
+</html>
